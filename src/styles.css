@@ -61,75 +61,47 @@
   --color-sidebar-ring: var(--sidebar-ring);
 }
 
-:root {
-  --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.129 0.042 264.695);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.129 0.042 264.695);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.129 0.042 264.695);
-  --primary: oklch(0.208 0.042 265.755);
-  --primary-foreground: oklch(0.984 0.003 247.858);
-  --secondary: oklch(0.968 0.007 247.896);
-  --secondary-foreground: oklch(0.208 0.042 265.755);
-  --muted: oklch(0.968 0.007 247.896);
-  --muted-foreground: oklch(0.554 0.046 257.417);
-  --accent: oklch(0.968 0.007 247.896);
-  --accent-foreground: oklch(0.208 0.042 265.755);
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(0.929 0.013 255.508);
-  --input: oklch(0.929 0.013 255.508);
-  --ring: oklch(0.704 0.04 256.788);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: oklch(0.984 0.003 247.858);
-  --sidebar-foreground: oklch(0.129 0.042 264.695);
-  --sidebar-primary: oklch(0.208 0.042 265.755);
-  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-accent: oklch(0.968 0.007 247.896);
-  --sidebar-accent-foreground: oklch(0.208 0.042 265.755);
-  --sidebar-border: oklch(0.929 0.013 255.508);
-  --sidebar-ring: oklch(0.704 0.04 256.788);
+@theme inline {
+  --font-sans: "Gowun Dodum", system-ui, sans-serif;
+  --font-display: "Jua", "Gowun Dodum", sans-serif;
+  --color-mint: var(--mint);
+  --color-mint-soft: var(--mint-soft);
+  --color-cream: var(--cream);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  --color-danger-soft: var(--danger-soft);
 }
 
-.dark {
-  --background: oklch(0.129 0.042 264.695);
-  --foreground: oklch(0.984 0.003 247.858);
-  --card: oklch(0.208 0.042 265.755);
-  --card-foreground: oklch(0.984 0.003 247.858);
-  --popover: oklch(0.208 0.042 265.755);
-  --popover-foreground: oklch(0.984 0.003 247.858);
-  --primary: oklch(0.929 0.013 255.508);
-  --primary-foreground: oklch(0.208 0.042 265.755);
-  --secondary: oklch(0.279 0.041 260.031);
-  --secondary-foreground: oklch(0.984 0.003 247.858);
-  --muted: oklch(0.279 0.041 260.031);
-  --muted-foreground: oklch(0.704 0.04 256.788);
-  --accent: oklch(0.279 0.041 260.031);
-  --accent-foreground: oklch(0.984 0.003 247.858);
-  --destructive: oklch(0.704 0.191 22.216);
-  --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.551 0.027 264.364);
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.208 0.042 265.755);
-  --sidebar-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-accent: oklch(0.279 0.041 260.031);
-  --sidebar-accent-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.551 0.027 264.364);
+:root {
+  --radius: 1rem;
+  --background: oklch(0.985 0.012 90);
+  --foreground: oklch(0.32 0.03 200);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.32 0.03 200);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.32 0.03 200);
+  --primary: oklch(0.72 0.1 170);
+  --primary-foreground: oklch(1 0 0);
+  --secondary: oklch(0.95 0.035 170);
+  --secondary-foreground: oklch(0.38 0.06 180);
+  --muted: oklch(0.96 0.015 90);
+  --muted-foreground: oklch(0.56 0.02 200);
+  --accent: oklch(0.95 0.035 170);
+  --accent-foreground: oklch(0.38 0.06 180);
+  --destructive: oklch(0.63 0.18 22);
+  --destructive-foreground: oklch(1 0 0);
+  --border: oklch(0.91 0.02 120);
+  --input: oklch(0.9 0.02 140);
+  --ring: oklch(0.72 0.1 170);
+  --mint: oklch(0.86 0.07 170);
+  --mint-soft: oklch(0.95 0.035 170);
+  --cream: oklch(0.97 0.025 90);
+  --warn: oklch(0.72 0.15 65);
+  --warn-soft: oklch(0.96 0.05 85);
+  --danger-soft: oklch(0.95 0.035 20);
+  --fridge-shell: oklch(0.93 0.04 170);
+  --fridge-inside: oklch(0.99 0.008 200);
+  --shadow-soft: 0 6px 20px -10px oklch(0.45 0.06 180 / 30%);
 }
 
 @layer base {
@@ -141,4 +113,64 @@
     background-color: var(--color-background);
     color: var(--color-foreground);
   }
+}
+
+@layer components {
+  body { font-family: var(--font-sans); }
+  .font-display { font-family: var(--font-display); }
+  .card { @apply rounded-2xl border bg-card; box-shadow: var(--shadow-soft); }
+  .btn { @apply inline-flex h-11 items-center justify-center gap-1 rounded-xl px-4 text-sm font-medium transition-colors disabled:opacity-50; }
+  .btn-primary { @apply bg-primary text-primary-foreground hover:opacity-90; }
+  .btn-outline { @apply border bg-card hover:bg-muted; }
+  .btn-ghost { @apply hover:bg-muted; }
+  .btn-danger { @apply bg-destructive text-destructive-foreground hover:opacity-90; }
+  .btn-outline-danger { @apply border border-destructive/40 text-destructive hover:bg-danger-soft; }
+  .input { @apply h-11 w-full rounded-xl border border-input bg-card px-3 text-sm outline-none focus:border-ring focus:ring-2 focus:ring-ring/30; }
+  .field-label { @apply mb-1.5 block text-sm font-medium; }
+  .field-error { @apply mt-1 text-xs text-destructive; }
+  .zone-pick { @apply flex flex-col items-center gap-0.5 rounded-xl border bg-card px-1 py-2 text-xs hover:bg-muted; }
+  .zone-pick-on { @apply border-primary bg-mint-soft ring-2 ring-primary/30; }
+  .pill { @apply rounded-full border bg-card px-3 py-1.5 text-xs hover:bg-muted; }
+  .pill-on { @apply border-primary bg-mint-soft text-secondary-foreground; }
+  .tabs { @apply inline-flex w-full rounded-2xl bg-mint-soft p-1 sm:w-auto; }
+  .tab { @apply flex-1 rounded-xl px-5 py-2 text-sm text-secondary-foreground sm:flex-none; }
+  .tab-on { @apply bg-card font-medium; box-shadow: var(--shadow-soft); }
+  .stat { @apply flex flex-col items-start rounded-2xl border bg-card p-3 text-left text-xs transition-transform hover:-translate-y-0.5 sm:p-4 sm:text-sm; box-shadow: var(--shadow-soft); }
+  .stat-num { @apply font-display text-2xl sm:text-3xl; }
+  .stat-total .stat-num { @apply text-primary; }
+  .stat-soon { @apply bg-warn-soft; } .stat-soon .stat-num { @apply text-warn; }
+  .stat-expired { @apply bg-danger-soft; } .stat-expired .stat-num { @apply text-destructive; }
+  .badge { @apply shrink-0 rounded-full px-2 py-0.5 text-[11px] font-medium; }
+  .badge-ok { @apply bg-mint-soft text-secondary-foreground; }
+  .badge-none { @apply bg-muted text-muted-foreground; }
+  .badge-soon { @apply bg-warn text-primary-foreground; }
+  .badge-expired { @apply bg-destructive text-destructive-foreground; }
+  .food-chip { @apply flex w-full min-w-0 items-center justify-between gap-2 rounded-xl border bg-card px-2.5 py-2 text-left text-sm hover:bg-muted; }
+  .chip-soon { @apply border-warn bg-warn-soft; }
+  .chip-expired { @apply border-destructive/50 bg-danger-soft; }
+  .more-chip { @apply rounded-xl border border-dashed px-2 py-2 text-xs text-muted-foreground hover:bg-muted; }
+  .list-row { @apply flex w-full items-center gap-3 rounded-xl px-2 py-3 hover:bg-muted; }
+  .row-soon { @apply bg-warn-soft/60; } .row-expired { @apply bg-danger-soft/60; }
+  .zone-head { @apply mb-2 flex w-full items-center justify-between rounded-lg px-1 text-sm font-medium text-secondary-foreground hover:bg-mint-soft; }
+  .zone-count { @apply rounded-full bg-mint px-2 text-xs text-secondary-foreground; }
+  .zone-items { @apply grid grid-cols-1 gap-1.5 sm:grid-cols-2; }
+
+  /* Fridge illustration */
+  .fridge { @apply mx-auto max-w-4xl; }
+  .fridge-top-cap { @apply mx-6 h-3 rounded-t-3xl; background: var(--fridge-shell); }
+  .fridge-inner { @apply grid gap-3 rounded-[2rem] border-4 p-3 md:grid-cols-[1fr_15rem]; background: var(--fridge-shell); border-color: var(--mint); }
+  .fridge-body { @apply relative flex flex-col gap-0 overflow-hidden rounded-3xl p-3; background: var(--fridge-inside); }
+  .fridge-light { @apply mx-auto mb-2 h-1.5 w-24 rounded-full; background: var(--warn-soft); }
+  .shelf { @apply min-h-24 border-b-4 px-1 pb-3 pt-2; border-color: var(--mint); }
+  .drawer { @apply mt-3 min-h-28 rounded-2xl border-2 p-2; background: var(--mint-soft); border-color: var(--mint); }
+  .fridge-door { @apply relative rounded-3xl p-3 pt-5; background: var(--cream); }
+  .door-handle { @apply absolute left-1/2 top-2 h-1.5 w-16 -translate-x-1/2 rounded-full md:left-2 md:top-1/2 md:h-16 md:w-1.5 md:-translate-y-1/2 md:translate-x-0; background: var(--mint); }
+  .door-bin { @apply min-h-28 rounded-2xl border-2 border-t-8 bg-card/70 p-2 md:ml-2; border-color: var(--mint); }
+  .door-bin .zone-items { @apply sm:grid-cols-2 md:grid-cols-1; }
+  .fridge-feet { @apply flex justify-between px-12; }
+  .fridge-feet span { @apply h-2 w-8 rounded-b-lg; background: var(--mint); }
+
+  .modal-backdrop { @apply fixed inset-0 z-50 flex items-end justify-center bg-foreground/30 sm:items-center sm:p-4; }
+  .modal-panel { @apply max-h-[92vh] w-full overflow-y-auto rounded-t-3xl bg-card p-5 sm:max-w-lg sm:rounded-3xl; }
+  .fab { @apply fixed bottom-5 right-5 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-primary text-3xl text-primary-foreground; box-shadow: var(--shadow-soft); }
 }
