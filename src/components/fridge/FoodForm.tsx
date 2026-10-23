@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 
 interface Props {
   initial?: Food;
-  defaultZone?: ZoneId;
+  defaultZone?: ZoneId | undefined;
   onSubmit: (f: FoodInput) => void;
   onDelete?: () => void;
   onCancel: () => void;
@@ -19,12 +19,12 @@ export function FoodForm({ initial, defaultZone, onSubmit, onDelete, onCancel }:
   const [expiresAt, setExpiresAt] = useState(initial?.expiresAt ?? "");
   const [quantity, setQuantity] = useState(String(initial?.quantity ?? 1));
   const [memo, setMemo] = useState(initial?.memo ?? "");
-  const [errors, setErrors] = useState<Record<string, string>>({});
+  const [errors, setErrors] = useState<Partial<Record<"name" | "zone" | "quantity" | "expiresAt", string>>>({});
   const [confirmDel, setConfirmDel] = useState(false);
 
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
-    const er: Record<string, string> = {};
+    const er: Partial<Record<"name" | "zone" | "quantity" | "expiresAt", string>> = {};
     if (!name.trim()) er.name = "식품 이름을 입력해 주세요.";
     if (!zone) er.zone = "보관 위치를 선택해 주세요.";
     const q = Number(quantity);

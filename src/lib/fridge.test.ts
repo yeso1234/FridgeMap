@@ -17,7 +17,7 @@ describe("storage locations", () => {
     for (let i = 0; i < 100; i++) drawers.push(createDrawer([...ZONES, ...drawers]));
     expect(drawers).toHaveLength(100);
     expect(new Set(drawers.map((z) => z.id)).size).toBe(100);
-    expect(drawers[99].label).toBe("서랍 101");
+    expect(drawers[99]?.label).toBe("서랍 101");
     saveDrawers(drawers);
     expect(loadDrawers()).toEqual(drawers);
     expect(ZONES.some((z) => z.id === "drawer")).toBe(true);
@@ -26,7 +26,7 @@ describe("storage locations", () => {
   it("includes a freezer where foods can be saved without inventing an expiry", () => {
     expect(ZONES.find((z) => z.id === "freezer")?.label).toBe("냉동실");
     saveFoods([{ id: "frozen-food", name: "냉동 만두", zone: "freezer", purchasedAt: null, expiresAt: null, quantity: 1, memo: "", createdAt: "2026-10-23", updatedAt: "2026-10-23" }]);
-    expect(loadFoods()[0].zone).toBe("freezer");
-    expect(loadFoods()[0].expiresAt).toBeNull();
+    expect(loadFoods()[0]?.zone).toBe("freezer");
+    expect(loadFoods()[0]?.expiresAt).toBeNull();
   });
 });

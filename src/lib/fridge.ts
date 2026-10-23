@@ -65,7 +65,7 @@ export function toDateString(d: Date): string {
 }
 
 function dayNumber(s: string): number {
-  const [y, m, d] = s.split("-").map(Number);
+  const [y = NaN, m = NaN, d = NaN] = s.split("-").map(Number);
   return Math.round(Date.UTC(y, m - 1, d) / 86400000);
 }
 
