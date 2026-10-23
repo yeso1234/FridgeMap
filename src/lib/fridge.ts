@@ -1,5 +1,7 @@
 // Food data model — kept flat & serializable so it can move to a server DB later.
-export type ZoneId = "top" | "middle" | "bottom" | "drawer" | "door";
+export type ZoneId = "top" | "middle" | "bottom" | "drawer" | "door" | "freezer" | `drawer-${string}`;
+
+export interface StorageZone { id: ZoneId; label: string; emoji: string }
 
 export interface Food {
   id: string;
@@ -15,15 +17,42 @@ export interface Food {
 
 export type FoodInput = Omit<Food, "id" | "createdAt" | "updatedAt">;
 
-export const ZONES: { id: ZoneId; label: string; emoji: string }[] = [
+export const ZONES: StorageZone[] = [
   { id: "top", label: "상단 선반", emoji: "🥛" },
   { id: "middle", label: "중간 선반", emoji: "🍱" },
   { id: "bottom", label: "하단 선반", emoji: "🥚" },
   { id: "drawer", label: "서랍", emoji: "🥬" },
   { id: "door", label: "문 수납칸", emoji: "🧃" },
+  { id: "freezer", label: "냉동실", emoji: "❄️" },
 ];
 
-export const zoneLabel = (z: ZoneId) => ZONES.find((x) => x.id === z)?.label ?? z;
+export const zoneLabel = (z: ZoneId, zones: StorageZone[] = ZONES) => zones.find((x) => x.id === z)?.label ?? z;
+
+export function createDrawer(zones: StorageZone[]): StorageZone {
+  const count = zones.filter((z) => z.id === "drawer" || z.id.startsWith("drawer-")).length;
+  return { id: `drawer-${newId()}`, label: `서랍 ${count + 1}`, emoji: "🥬" };
+}
+
+const DRAWERS_KEY = "fridge.drawers.v1";
+
+export function loadDrawers(): StorageZone[] {
+  try {
+    const parsed: unknown = JSON.parse(localStorage.getItem(DRAWERS_KEY) ?? "[]");
+    if (!Array.isArray(parsed)) return [];
+    const seen = new Set<string>();
+    return parsed.filter((z): z is StorageZone => {
+      if (!z || typeof z.id !== "string" || !z.id.startsWith("drawer-") || typeof z.label !== "string" || typeof z.emoji !== "string" || seen.has(z.id)) return false;
+      seen.add(z.id);
+      return true;
+    });
+  } catch {
+    return [];
+  }
+}
+
+export function saveDrawers(drawers: StorageZone[]) {
+  localStorage.setItem(DRAWERS_KEY, JSON.stringify(drawers));
+}
 
 export type ExpiryStatus = "ok" | "soon" | "expired" | "none";
 export const SOON_DAYS = 3;
@@ -36,7 +65,7 @@ export function toDateString(d: Date): string {
 }
 
 function dayNumber(s: string): number {
-  const [y, m, d] = s.split("-").map(Number);
+  const [y = NaN, m = NaN, d = NaN] = s.split("-").map(Number);
   return Math.round(Date.UTC(y, m - 1, d) / 86400000);
 }
 

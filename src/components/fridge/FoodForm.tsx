@@ -1,27 +1,30 @@
 import { useState } from "react";
-import { ZONES, toDateString, type Food, type FoodInput, type ZoneId } from "@/lib/fridge";
+import { toDateString, type Food, type FoodInput, type ZoneId } from "@/lib/fridge";
+import { useFoods } from "@/hooks/use-foods";
+import { Button } from "@/components/ui/button";
 
 interface Props {
   initial?: Food;
-  defaultZone?: ZoneId;
+  defaultZone?: ZoneId | undefined;
   onSubmit: (f: FoodInput) => void;
   onDelete?: () => void;
   onCancel: () => void;
 }
 
 export function FoodForm({ initial, defaultZone, onSubmit, onDelete, onCancel }: Props) {
+  const { zones } = useFoods();
   const [name, setName] = useState(initial?.name ?? "");
   const [zone, setZone] = useState<ZoneId | "">(initial?.zone ?? defaultZone ?? "");
   const [purchasedAt, setPurchasedAt] = useState(initial ? initial.purchasedAt ?? "" : toDateString(new Date()));
   const [expiresAt, setExpiresAt] = useState(initial?.expiresAt ?? "");
   const [quantity, setQuantity] = useState(String(initial?.quantity ?? 1));
   const [memo, setMemo] = useState(initial?.memo ?? "");
-  const [errors, setErrors] = useState<Record<string, string>>({});
+  const [errors, setErrors] = useState<Partial<Record<"name" | "zone" | "quantity" | "expiresAt", string>>>({});
   const [confirmDel, setConfirmDel] = useState(false);
 
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
-    const er: Record<string, string> = {};
+    const er: Partial<Record<"name" | "zone" | "quantity" | "expiresAt", string>> = {};
     if (!name.trim()) er.name = "식품 이름을 입력해 주세요.";
     if (!zone) er.zone = "보관 위치를 선택해 주세요.";
     const q = Number(quantity);
@@ -49,11 +52,11 @@ export function FoodForm({ initial, defaultZone, onSubmit, onDelete, onCancel }:
       <div>
         <span className="field-label">보관 위치 <span className="text-destructive">*</span></span>
         <div className="grid grid-cols-3 gap-2 sm:grid-cols-5">
-          {ZONES.map((z) => (
-            <button type="button" key={z.id} onClick={() => setZone(z.id)} className={`zone-pick ${zone === z.id ? "zone-pick-on" : ""}`}>
+          {zones.map((z) => (
+            <Button variant="ghost" type="button" key={z.id} onClick={() => setZone(z.id)} aria-pressed={zone === z.id} className={`zone-pick h-auto whitespace-normal ${zone === z.id ? "zone-pick-on" : ""}`}>
               <span className="text-lg">{z.emoji}</span>
               <span>{z.label}</span>
-            </button>
+            </Button>
           ))}
         </div>
         {errors.zone && <p className="field-error">{errors.zone}</p>}

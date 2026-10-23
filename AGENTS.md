@@ -10,3 +10,4 @@
 <!-- LOVABLE:END -->
 
 - Food data lives in a single FoodsProvider context (src/hooks/use-foods.tsx) persisted via src/lib/fridge.ts storage helpers — swap those helpers to move to a server DB.
+- Storage locations are derived from built-in zones plus persisted custom drawers in FoodsProvider; all views and selectors use that shared collection to keep food placement consistent and preserve legacy food IDs.

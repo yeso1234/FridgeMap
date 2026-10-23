@@ -1,5 +1,6 @@
 import { useMemo } from "react";
-import { ZONES, daysLeft, expiryStatus, zoneLabel, type Food, type ZoneId } from "@/lib/fridge";
+import { daysLeft, expiryStatus, zoneLabel, type Food, type ZoneId } from "@/lib/fridge";
+import { useFoods } from "@/hooks/use-foods";
 import { StatusBadge } from "./FoodChip";
 
 export type StatusFilter = "all" | "soon" | "expired";
@@ -22,6 +23,7 @@ export function applyFilters(foods: Food[], f: ListFilters, today: string) {
 export function FoodList({ foods, today, filters, setFilters, onOpenFood }: {
   foods: Food[]; today: string; filters: ListFilters; setFilters: (f: ListFilters) => void; onOpenFood: (f: Food) => void;
 }) {
+  const { zones } = useFoods();
   const list = useMemo(() => applyFilters(foods, filters, today), [foods, filters, today]);
   const set = <K extends keyof ListFilters>(k: K, v: ListFilters[K]) => setFilters({ ...filters, [k]: v });
 
@@ -31,7 +33,7 @@ export function FoodList({ foods, today, filters, setFilters, onOpenFood }: {
         <input className="input" placeholder="🔍 식품 이름 검색" value={filters.q} onChange={(e) => set("q", e.target.value)} />
         <select className="input" value={filters.zone} onChange={(e) => set("zone", e.target.value as ListFilters["zone"])} aria-label="보관 위치">
           <option value="all">모든 위치</option>
-          {ZONES.map((z) => <option key={z.id} value={z.id}>{z.label}</option>)}
+          {zones.map((z) => <option key={z.id} value={z.id}>{z.label}</option>)}
         </select>
         <select className="input" value={filters.sort} onChange={(e) => set("sort", e.target.value as SortKey)} aria-label="정렬">
           <option value="expiry">유통기한 임박순</option>
@@ -57,7 +59,7 @@ export function FoodList({ foods, today, filters, setFilters, onOpenFood }: {
               <button onClick={() => onOpenFood(f)} className={`list-row row-${expiryStatus(f.expiresAt, today)}`}>
                 <div className="min-w-0 flex-1 text-left">
                   <div className="truncate font-medium">{f.name}</div>
-                  <div className="text-xs text-muted-foreground">{zoneLabel(f.zone)} · 수량 {f.quantity} · {f.expiresAt ?? "유통기한 미입력"}</div>
+                  <div className="text-xs text-muted-foreground">{zoneLabel(f.zone, zones)} · 수량 {f.quantity} · {f.expiresAt ?? "유통기한 미입력"}</div>
                 </div>
                 <StatusBadge food={f} today={today} />
               </button>

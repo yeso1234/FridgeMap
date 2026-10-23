@@ -1,4 +1,7 @@
-import { ZONES, daysLeft, type Food, type ZoneId } from "@/lib/fridge";
+import { daysLeft, type Food, type ZoneId } from "@/lib/fridge";
+import { useFoods } from "@/hooks/use-foods";
+import { Button } from "@/components/ui/button";
+import { Plus } from "lucide-react";
 import { FoodChip } from "./FoodChip";
 
 const MAX_VISIBLE = 4;
@@ -11,15 +14,17 @@ function Zone({ id, foods, today, onOpenZone, onOpenFood, className }: {
   id: ZoneId; foods: Food[]; today: string; className: string;
   onOpenZone: (z: ZoneId) => void; onOpenFood: (f: Food) => void;
 }) {
-  const z = ZONES.find((x) => x.id === id)!;
+  const { zones } = useFoods();
+  const z = zones.find((x) => x.id === id);
+  if (!z) return null;
   const sorted = sortByExpiry(foods, today);
   const more = sorted.length - MAX_VISIBLE;
   return (
     <section className={className}>
-      <button className="zone-head" onClick={() => onOpenZone(id)}>
+      <Button variant="ghost" className="zone-head h-auto whitespace-normal" onClick={() => onOpenZone(id)}>
         <span>{z.emoji} {z.label}</span>
         <span className="zone-count">{foods.length}</span>
-      </button>
+      </Button>
       {foods.length === 0 ? (
         <p className="py-2 text-center text-xs text-muted-foreground">비어 있어요</p>
       ) : (
@@ -33,6 +38,8 @@ function Zone({ id, foods, today, onOpenZone, onOpenFood, className }: {
 }
 
 export function FridgeView(props: { foods: Food[]; today: string; onOpenZone: (z: ZoneId) => void; onOpenFood: (f: Food) => void }) {
+  const { zones, addDrawer } = useFoods();
+  const drawers = zones.filter((z) => z.id === "drawer" || z.id.startsWith("drawer-"));
   const by = (z: ZoneId) => props.foods.filter((f) => f.zone === z);
   const common = { today: props.today, onOpenZone: props.onOpenZone, onOpenFood: props.onOpenFood };
   return (
@@ -41,10 +48,12 @@ export function FridgeView(props: { foods: Food[]; today: string; onOpenZone: (z
       <div className="fridge-inner">
         <div className="fridge-body">
           <div className="fridge-light" aria-hidden />
+          <Zone id="freezer" foods={by("freezer")} className="freezer" {...common} />
           <Zone id="top" foods={by("top")} className="shelf" {...common} />
           <Zone id="middle" foods={by("middle")} className="shelf" {...common} />
           <Zone id="bottom" foods={by("bottom")} className="shelf" {...common} />
-          <Zone id="drawer" foods={by("drawer")} className="drawer" {...common} />
+          {drawers.map((z) => <Zone key={z.id} id={z.id} foods={by(z.id)} className="drawer" {...common} />)}
+          <Button variant="outline" className="mt-3 w-full border-dashed text-secondary-foreground" onClick={addDrawer}><Plus /> 서랍 추가</Button>
         </div>
         <div className="fridge-door">
           <div className="door-handle" aria-hidden />

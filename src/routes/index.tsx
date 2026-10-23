@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { FoodsProvider, useFoods } from "@/hooks/use-foods";
-import { ZONES, expiryStatus, zoneLabel, type Food, type ZoneId } from "@/lib/fridge";
+import { expiryStatus, zoneLabel, type Food, type ZoneId } from "@/lib/fridge";
 import { FridgeView } from "@/components/fridge/FridgeView";
 import { FoodList, type ListFilters, type StatusFilter } from "@/components/fridge/FoodList";
 import { FoodForm } from "@/components/fridge/FoodForm";
@@ -33,7 +33,7 @@ type ModalState =
   | null;
 
 function App() {
-  const { foods, today, ready, add, update, remove } = useFoods();
+  const { foods, zones, today, ready, add, update, remove } = useFoods();
   const [tab, setTab] = useState<"fridge" | "list">("fridge");
   const [modal, setModal] = useState<ModalState>(null);
   const [filters, setFilters] = useState<ListFilters>({ q: "", zone: "all", status: "all", sort: "expiry" });
@@ -96,7 +96,7 @@ function App() {
         </Modal>
       )}
       {modal?.kind === "zone" && (
-        <Modal title={`${ZONES.find((z) => z.id === modal.zone)?.emoji} ${zoneLabel(modal.zone)}`} onClose={() => setModal(null)}>
+        <Modal title={`${zones.find((z) => z.id === modal.zone)?.emoji} ${zoneLabel(modal.zone, zones)}`} onClose={() => setModal(null)}>
           {(() => {
             const list = foods.filter((f) => f.zone === modal.zone);
             return list.length === 0 ? (
