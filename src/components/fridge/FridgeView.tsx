@@ -44,6 +44,9 @@ export function FridgeView(props: { foods: Food[]; today: string; onOpenZone: (z
   const common = { today: props.today, onOpenZone: props.onOpenZone, onOpenFood: props.onOpenFood };
   return (
     <div className="fridge">
+      <div className="mb-3 flex flex-wrap justify-end gap-2">
+        <Button variant="outline" className="text-secondary-foreground" onClick={addDrawer}><Plus /> 서랍 추가</Button>
+      </div>
       <div className="fridge-top-cap" aria-hidden />
       <div className="fridge-inner">
         <div className="fridge-body">
@@ -53,7 +56,6 @@ export function FridgeView(props: { foods: Food[]; today: string; onOpenZone: (z
           <Zone id="middle" foods={by("middle")} className="shelf" {...common} />
           <Zone id="bottom" foods={by("bottom")} className="shelf" {...common} />
           {drawers.map((z) => <Zone key={z.id} id={z.id} foods={by(z.id)} className="drawer" {...common} />)}
-          <Button variant="outline" className="mt-3 w-full border-dashed text-secondary-foreground" onClick={addDrawer}><Plus /> 서랍 추가</Button>
         </div>
         <div className="fridge-door">
           <div className="door-handle" aria-hidden />
