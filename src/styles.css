@@ -157,6 +157,9 @@
   .row-soon { @apply bg-warn-soft/60; } .row-expired { @apply bg-danger-soft/60; }
   .zone-head { @apply mb-2 flex w-full items-center justify-between rounded-lg px-1 text-sm font-medium text-secondary-foreground hover:bg-mint-soft; }
   .zone-count { @apply rounded-full bg-mint px-2 text-xs text-secondary-foreground; }
+  .zone-heading { @apply relative mb-2 min-w-0 pr-7; }
+  .zone-heading .zone-head { @apply mb-0; }
+  .zone-delete { @apply absolute right-0 top-0 h-7 w-7 shrink-0 p-0; }
   .zone-items { @apply grid grid-cols-1 gap-1.5 sm:grid-cols-2; }
 
   /* Fridge illustration */
@@ -168,7 +171,7 @@
   .shelf { @apply min-h-24 border-b-4 px-1 pb-3 pt-2; border-color: var(--mint); }
   .freezer { @apply mb-2 min-h-28 rounded-2xl border-2 bg-freezer-soft p-2; border-color: var(--freezer-border); }
   .drawer { @apply mt-3 min-h-28 rounded-2xl border-2 p-2; background: var(--mint-soft); border-color: var(--mint); }
-  .fridge-door { @apply relative flex min-w-0 rounded-3xl p-2 pl-3 sm:p-3 sm:pl-4; background: var(--cream); }
+  .fridge-door { @apply relative flex min-w-0 flex-col gap-3 rounded-3xl p-2 pl-3 sm:p-3 sm:pl-4; background: var(--cream); }
   .door-handle { @apply absolute left-1 top-1/2 h-16 w-1 -translate-y-1/2 rounded-full sm:left-2 sm:w-1.5; background: var(--mint); }
   .door-bin { @apply min-h-28 w-full min-w-0 rounded-2xl border-2 border-t-8 bg-card/70 p-1.5 sm:p-2; border-color: var(--mint); }
   .door-bin .zone-head { @apply flex-wrap gap-1 px-0 text-xs sm:text-sm; }

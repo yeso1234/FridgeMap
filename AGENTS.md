@@ -10,4 +10,5 @@
 <!-- LOVABLE:END -->
 
 - Food data lives in a single FoodsProvider context (src/hooks/use-foods.tsx) persisted via src/lib/fridge.ts storage helpers — swap those helpers to move to a server DB.
-- Storage locations are derived from built-in zones plus persisted custom drawers in FoodsProvider; all views and selectors use that shared collection to keep food placement consistent and preserve legacy food IDs.
+- Storage locations live in a single persisted collection in FoodsProvider, migrated from legacy built-in zones and drawers; all views and selectors use it so deleted shelves stay deleted and existing food IDs remain valid.
+- Compartment removal updates zones and food placement together through removeStorageZone; occupied compartments require a valid destination to prevent orphaned or lost foods.
