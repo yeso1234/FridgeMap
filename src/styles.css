@@ -162,16 +162,18 @@
   /* Fridge illustration */
   .fridge { @apply mx-auto max-w-4xl; }
   .fridge-top-cap { @apply mx-6 h-3 rounded-t-3xl; background: var(--fridge-shell); }
-  .fridge-inner { @apply grid gap-3 rounded-[2rem] border-4 p-3 md:grid-cols-[1fr_15rem]; background: var(--fridge-shell); border-color: var(--mint); }
-  .fridge-body { @apply relative flex flex-col gap-0 overflow-hidden rounded-3xl p-3; background: var(--fridge-inside); }
-  .fridge-light { @apply mx-auto mb-2 h-1.5 w-24 rounded-full; background: var(--warn-soft); }
+  .fridge-inner { @apply grid grid-cols-[minmax(0,1fr)_minmax(0,0.5fr)] gap-2 rounded-[2rem] border-4 p-2 sm:gap-3 sm:p-3 md:grid-cols-[minmax(0,1fr)_15rem]; background: var(--fridge-shell); border-color: var(--mint); }
+  .fridge-body { @apply relative flex min-w-0 flex-col gap-0 overflow-hidden rounded-3xl p-2 sm:p-3; background: var(--fridge-inside); }
+  .fridge-light { @apply mx-auto mb-2 h-1.5 w-24 max-w-full rounded-full; background: var(--warn-soft); }
   .shelf { @apply min-h-24 border-b-4 px-1 pb-3 pt-2; border-color: var(--mint); }
   .freezer { @apply mb-2 min-h-28 rounded-2xl border-2 bg-freezer-soft p-2; border-color: var(--freezer-border); }
   .drawer { @apply mt-3 min-h-28 rounded-2xl border-2 p-2; background: var(--mint-soft); border-color: var(--mint); }
-  .fridge-door { @apply relative rounded-3xl p-3 pt-5; background: var(--cream); }
-  .door-handle { @apply absolute left-1/2 top-2 h-1.5 w-16 -translate-x-1/2 rounded-full md:left-2 md:top-1/2 md:h-16 md:w-1.5 md:-translate-y-1/2 md:translate-x-0; background: var(--mint); }
-  .door-bin { @apply min-h-28 rounded-2xl border-2 border-t-8 bg-card/70 p-2 md:ml-2; border-color: var(--mint); }
-  .door-bin .zone-items { @apply sm:grid-cols-2 md:grid-cols-1; }
+  .fridge-door { @apply relative flex min-w-0 rounded-3xl p-2 pl-3 sm:p-3 sm:pl-4; background: var(--cream); }
+  .door-handle { @apply absolute left-1 top-1/2 h-16 w-1 -translate-y-1/2 rounded-full sm:left-2 sm:w-1.5; background: var(--mint); }
+  .door-bin { @apply min-h-28 w-full min-w-0 rounded-2xl border-2 border-t-8 bg-card/70 p-1.5 sm:p-2; border-color: var(--mint); }
+  .door-bin .zone-head { @apply flex-wrap gap-1 px-0 text-xs sm:text-sm; }
+  .door-bin .zone-items { @apply grid-cols-1; }
+  .door-bin .food-chip { @apply flex-col items-start gap-1 px-1.5 sm:flex-row sm:items-center sm:px-2.5; }
   .fridge-feet { @apply flex justify-between px-12; }
   .fridge-feet span { @apply h-2 w-8 rounded-b-lg; background: var(--mint); }
 
