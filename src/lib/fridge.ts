@@ -1,5 +1,5 @@
 // Food data model — kept flat & serializable so it can move to a server DB later.
-export type ZoneId = "top" | "middle" | "bottom" | "drawer" | "door" | "freezer" | `drawer-${string}`;
+export type ZoneId = "top" | "middle" | "bottom" | "drawer" | "door" | "freezer" | `drawer-${string}` | `door-${string}`;
 
 export interface StorageZone { id: ZoneId; label: string; emoji: string }
 
@@ -29,8 +29,53 @@ export const ZONES: StorageZone[] = [
 export const zoneLabel = (z: ZoneId, zones: StorageZone[] = ZONES) => zones.find((x) => x.id === z)?.label ?? z;
 
 export function createDrawer(zones: StorageZone[]): StorageZone {
-  const count = zones.filter((z) => z.id === "drawer" || z.id.startsWith("drawer-")).length;
-  return { id: `drawer-${newId()}`, label: `서랍 ${count + 1}`, emoji: "🥬" };
+  return createCompartment(zones, "drawer", "서랍", "🥬");
+}
+
+function createCompartment(zones: StorageZone[], kind: "drawer" | "door", label: string, emoji: string): StorageZone {
+  const numbers = zones.filter((z) => z.id === kind || z.id.startsWith(`${kind}-`))
+    .map((z) => Number(z.label.match(/\d+$/)?.[0] ?? 1));
+  return { id: `${kind}-${newId()}`, label: `${label} ${Math.max(0, ...numbers) + 1}`, emoji };
+}
+
+export function createDoorShelf(zones: StorageZone[]): StorageZone {
+  return createCompartment(zones, "door", "문 선반", "🧃");
+}
+
+const ZONES_KEY = "fridge.zones.v1";
+
+export function loadZones(): StorageZone[] {
+  try {
+    const raw = localStorage.getItem(ZONES_KEY);
+    if (raw === null) return [...ZONES, ...loadDrawers()];
+    const parsed: unknown = JSON.parse(raw);
+    if (!Array.isArray(parsed)) return [...ZONES, ...loadDrawers()];
+    const seen = new Set<string>();
+    const zones = parsed.filter((z): z is StorageZone => {
+      if (!z || typeof z.id !== "string" || typeof z.label !== "string" || typeof z.emoji !== "string" || seen.has(z.id)) return false;
+      if (!ZONES.some((base) => base.id === z.id) && !z.id.startsWith("drawer-") && !z.id.startsWith("door-")) return false;
+      seen.add(z.id);
+      return true;
+    });
+    const freezer = ZONES.find((z) => z.id === "freezer");
+    return freezer && !seen.has("freezer") ? [...zones, freezer] : zones;
+  } catch {
+    return [...ZONES, ...loadDrawers()];
+  }
+}
+
+export function saveZones(zones: StorageZone[]) {
+  localStorage.setItem(ZONES_KEY, JSON.stringify(zones));
+}
+
+export function removeStorageZone(zones: StorageZone[], foods: Food[], id: ZoneId, destination?: ZoneId) {
+  if (id === "freezer" || !zones.some((z) => z.id === id)) return { zones, foods };
+  const occupied = foods.some((f) => f.zone === id);
+  if (occupied && (!destination || destination === id || !zones.some((z) => z.id === destination))) return { zones, foods };
+  return {
+    zones: zones.filter((z) => z.id !== id),
+    foods: foods.map((f) => f.zone === id && destination ? { ...f, zone: destination } : f),
+  };
 }
 
 const DRAWERS_KEY = "fridge.drawers.v1";
