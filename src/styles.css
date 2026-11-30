@@ -261,26 +261,39 @@
     min-width: 0;
   }
 
-  .fridge-inner .food-chip {
-    min-height: 54px;
-    align-items: center;
-    padding: 6px;
+  .fridge-body .food-chip {
+    display: flex;
+    flex-direction: column;
+    min-height: 64px;
+    align-items: stretch;
+    justify-content: flex-start;
     gap: 4px;
+    padding: 7px 6px;
   }
 
-  .fridge-inner .food-chip-info {
-    gap: 5px;
-  }
-
-  .fridge-inner .food-chip-name {
+  .fridge-body .food-chip-info {
+    display: flex;
+    width: 100%;
+    min-width: 0;
+    flex: 1;
+    flex-direction: column;
     align-items: flex-start;
+    gap: 3px;
+  }
+
+  .fridge-body .food-chip-name {
+    display: flex;
+    width: 100%;
+    min-width: 0;
     flex-wrap: wrap;
+    align-items: flex-start;
     font-size: 12px;
     line-height: 1.4;
   }
 
-  .fridge-inner .food-chip-name > span:first-child {
+  .fridge-body .food-chip-name > span:first-child {
     display: -webkit-box;
+    min-width: 0;
     overflow: hidden;
     white-space: normal;
     overflow-wrap: anywhere;
@@ -288,17 +301,23 @@
     -webkit-line-clamp: 2;
   }
 
-  .fridge-inner .food-chip-quantity {
+  .fridge-body .food-chip-quantity {
+    flex: none;
     font-size: 10px;
   }
 
-  .fridge-inner .food-chip-consume {
+  .fridge-body .food-chip-memo {
     font-size: 10px;
-    line-height: 1.4;
   }
 
-  .fridge-inner .food-chip-memo {
+  .fridge-body .food-chip-consume {
     font-size: 10px;
+    line-height: 1.3;
+  }
+
+  .fridge-body .food-chip > .badge {
+    align-self: flex-start;
+    flex: none;
   }
 
   .fridge-door .food-chip {
@@ -306,7 +325,6 @@
     padding: 5px;
   }
 }
-
 
 .freezer {
   background: var(--freezer-soft);
