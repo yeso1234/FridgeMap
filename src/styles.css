@@ -1,22 +1,9 @@
+
 @import "tailwindcss" source(none);
 @source "../src";
 @import "tw-animate-css";
 
 @custom-variant dark (&:is(.dark *));
-
-/*
- * Design system definition.
- *
- * The @theme inline block maps CSS custom properties to Tailwind utility
- * classes (e.g. --color-primary -> bg-primary, text-primary).
- *
- * The :root and .dark blocks define the actual color values using oklch.
- * All colors MUST use oklch format.
- *
- * To add a new semantic color:
- * 1. Add the variable to :root (light value) and .dark (dark value)
- * 2. Register it in @theme inline as --color-<name>: var(--<name>)
- */
 
 @theme inline {
   --radius-sm: calc(var(--radius) - 4px);
@@ -76,36 +63,36 @@
 
 :root {
   --radius: 1rem;
-  --background: oklch(0.985 0.012 90);
-  --foreground: oklch(0.32 0.03 200);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.32 0.03 200);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.32 0.03 200);
-  --primary: oklch(0.72 0.1 170);
-  --primary-foreground: oklch(1 0 0);
-  --secondary: oklch(0.95 0.035 170);
-  --secondary-foreground: oklch(0.38 0.06 180);
-  --muted: oklch(0.96 0.015 90);
-  --muted-foreground: oklch(0.56 0.02 200);
-  --accent: oklch(0.95 0.035 170);
-  --accent-foreground: oklch(0.38 0.06 180);
-  --destructive: oklch(0.63 0.18 22);
-  --destructive-foreground: oklch(1 0 0);
-  --border: oklch(0.91 0.02 120);
-  --input: oklch(0.9 0.02 140);
-  --ring: oklch(0.72 0.1 170);
-  --mint: oklch(0.86 0.07 170);
-  --mint-soft: oklch(0.95 0.035 170);
-  --cream: oklch(0.97 0.025 90);
-  --warn: oklch(0.72 0.15 65);
-  --warn-soft: oklch(0.96 0.05 85);
-  --danger-soft: oklch(0.95 0.035 20);
-  --fridge-shell: oklch(0.93 0.04 170);
-  --fridge-inside: oklch(0.99 0.008 200);
-  --freezer-soft: oklch(0.96 0.025 230);
-  --freezer-border: oklch(0.83 0.055 230);
-  --shadow-soft: 0 6px 20px -10px oklch(0.45 0.06 180 / 30%);
+  --background: #F7F6F2;
+  --foreground: #49433E;
+  --card: #FFFFFF;
+  --card-foreground: #49433E;
+  --popover: #FFFFFF;
+  --popover-foreground: #49433E;
+  --primary: #A58D7A;
+  --primary-foreground: #FFFFFF;
+  --secondary: #EAE6E0;
+  --secondary-foreground: #68594D;
+  --muted: #F0EFEB;
+  --muted-foreground: #81786F;
+  --accent: #E8EEE2;
+  --accent-foreground: #63734F;
+  --destructive: #C46F65;
+  --destructive-foreground: #FFFFFF;
+  --border: #DEDAD3;
+  --input: #DEDAD3;
+  --ring: #A58D7A;
+  --mint: #DCE2D5;
+  --mint-soft: #EEF0E9;
+  --cream: #F1EEE8;
+  --warn: #D6A66D;
+  --warn-soft: #F7EFE3;
+  --danger-soft: #F6EAE8;
+  --fridge-shell: #E9E5DF;
+  --fridge-inside: #FBFAF8;
+  --freezer-soft: #EAF1FA;
+  --freezer-border: #C8D8EB;
+  --shadow-soft: 0 6px 20px -10px rgba(80, 67, 55, 0.16);
 }
 
 @layer base {
@@ -116,71 +103,177 @@
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
+    font-family: var(--font-sans);
   }
 }
 
 @layer components {
-  body { font-family: var(--font-sans); }
   .font-display { font-family: var(--font-display); }
-  .card { @apply rounded-2xl border bg-card; box-shadow: var(--shadow-soft); }
-  .btn { @apply inline-flex h-11 items-center justify-center gap-1 rounded-xl px-4 text-sm font-medium transition-colors disabled:opacity-50; }
-  .btn-primary { @apply bg-primary text-primary-foreground hover:opacity-90; }
-  .btn-outline { @apply border bg-card hover:bg-muted; }
+
+  /* Buttons */
+  .btn { @apply inline-flex h-10 items-center justify-center gap-1 rounded-md px-4 text-sm font-medium transition-colors disabled:opacity-50; }
+  .btn-primary { @apply bg-primary text-primary-foreground hover:brightness-95; }
+  .btn-outline { @apply border border-border bg-transparent hover:bg-muted; }
   .btn-ghost { @apply hover:bg-muted; }
   .btn-danger { @apply bg-destructive text-destructive-foreground hover:opacity-90; }
   .btn-outline-danger { @apply border border-destructive/40 text-destructive hover:bg-danger-soft; }
-  .input { @apply h-11 w-full rounded-xl border border-input bg-card px-3 text-sm outline-none focus:border-ring focus:ring-2 focus:ring-ring/30; }
+
+  /* Inputs */
+  .input { @apply h-10 w-full rounded-md border border-input bg-white px-3 text-sm outline-none transition-colors; }
+  .input:focus { @apply border-ring ring-1 ring-ring/30; }
   .field-label { @apply mb-1.5 block text-sm font-medium; }
   .field-error { @apply mt-1 text-xs text-destructive; }
-  .zone-pick { @apply flex flex-col items-center gap-0.5 rounded-xl border bg-card px-1 py-2 text-xs hover:bg-muted; }
-  .zone-pick-on { @apply border-primary bg-mint-soft ring-2 ring-primary/30; }
-  .pill { @apply rounded-full border bg-card px-3 py-1.5 text-xs hover:bg-muted; }
-  .pill-on { @apply border-primary bg-mint-soft text-secondary-foreground; }
-  .tabs { @apply inline-flex w-full rounded-2xl bg-mint-soft p-1 sm:w-auto; }
-  .tab { @apply flex-1 rounded-xl px-5 py-2 text-sm text-secondary-foreground sm:flex-none; }
-  .tab-on { @apply bg-card font-medium; box-shadow: var(--shadow-soft); }
+
+  /* Selection */
+  .zone-pick { @apply flex flex-col items-center gap-1 rounded-md border border-border bg-transparent px-2 py-2 text-xs transition-colors hover:bg-muted; }
+  .zone-pick-on { @apply border-primary bg-accent text-accent-foreground ring-1 ring-primary/20; }
+  .pill { @apply rounded-md border border-border bg-transparent px-3 py-1.5 text-xs transition-colors hover:bg-muted; }
+  .pill-on { @apply border-primary bg-accent font-medium text-accent-foreground; }
+
+  /* Tabs */
+  .tabs { @apply flex w-full gap-5 border-b border-border bg-transparent p-0 sm:w-auto; }
+  .tab { @apply flex-1 rounded-none border-b-2 border-transparent px-2 py-3 text-sm text-muted-foreground transition-colors sm:flex-none; }
+  .tab-on { @apply border-primary bg-transparent font-semibold text-foreground; box-shadow: none; }
+
+  /* Statistics */
   .stat { @apply flex flex-col items-start rounded-2xl border bg-card p-3 text-left text-xs transition-transform hover:-translate-y-0.5 sm:p-4 sm:text-sm; box-shadow: var(--shadow-soft); }
   .stat-num { @apply font-display text-2xl sm:text-3xl; }
   .stat-total .stat-num { @apply text-primary; }
-  .stat-soon { @apply bg-warn-soft; } .stat-soon .stat-num { @apply text-warn; }
-  .stat-expired { @apply bg-danger-soft; } .stat-expired .stat-num { @apply text-destructive; }
-  .badge { @apply shrink-0 rounded-full px-2 py-0.5 text-[11px] font-medium; }
-  .badge-ok { @apply bg-mint-soft text-secondary-foreground; }
-  .badge-none { @apply bg-muted text-muted-foreground; }
-  .badge-soon { @apply bg-warn text-primary-foreground; }
-  .badge-expired { @apply bg-destructive text-destructive-foreground; }
-  .food-chip { @apply flex w-full min-w-0 items-center justify-between gap-2 rounded-xl border bg-card px-2.5 py-2 text-left text-sm hover:bg-muted; }
-  .chip-soon { @apply border-warn bg-warn-soft; }
-  .chip-expired { @apply border-destructive/50 bg-danger-soft; }
+  .stat-soon { @apply bg-warn-soft; }
+  .stat-soon .stat-num { @apply text-warn; }
+  .stat-expired { @apply bg-danger-soft; }
+  .stat-expired .stat-num { @apply text-destructive; }
+
+  /* Status badges */
+  .badge { display: inline-flex; flex-shrink: 0; align-items: center; border-radius: 4px; padding: 3px 7px; font-size: 10px; line-height: 1.4; font-weight: 600; }
+  .badge-ok { background: #DCEBDD; color: #356B3D; }
+  .badge-none { background: #E8E7E3; color: #66635D; }
+  .badge-soon { background: #F9DFAF; color: #86520A; }
+  .badge-expired { background: #F3D0CB; color: #A12F26; }
+
+  /* Food cards */
+  .food-chip { @apply flex w-full min-w-0 cursor-grab items-center justify-between gap-2 rounded-md border border-[#DEDAD3] px-2 py-2 text-left text-sm transition-colors active:cursor-grabbing; background: rgba(255,255,255,.65); }
+  .food-chip:hover { border-color: var(--border); background: #FFFFFF; }
+  .chip-soon { @apply border-warn; background: var(--warn-soft); }
+  .chip-expired { @apply border-destructive/40; background: var(--danger-soft); }
+  .food-chip-info { display: flex; flex: 1; min-width: 0; flex-direction: column; align-items: flex-start; justify-content: center; gap: 3px; }
+  .food-chip-name { display: flex; align-items: center; gap: 5px; width: 100%; min-width: 0; font-size: 13px; font-weight: 500; }
+  .food-chip-name > span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .food-chip-quantity { flex: none; color: #89847D; font-size: 11px; font-weight: 400; }
+  .food-chip-memo { width: 100%; overflow: hidden; color: #89847D; font-size: 11px; font-weight: 400; text-overflow: ellipsis; white-space: nowrap; }
+  .food-chip-consume { color: #89847D; font-size: 10px; font-weight: 400; }
+
+  /* List */
   .more-chip { @apply rounded-xl border border-dashed px-2 py-2 text-xs text-muted-foreground hover:bg-muted; }
   .list-row { @apply flex w-full items-center gap-3 rounded-xl px-2 py-3 hover:bg-muted; }
-  .row-soon { @apply bg-warn-soft/60; } .row-expired { @apply bg-danger-soft/60; }
-  .zone-head { @apply mb-2 flex w-full items-center justify-between rounded-lg px-1 text-sm font-medium text-secondary-foreground hover:bg-mint-soft; }
-  .zone-count { @apply rounded-full bg-mint px-2 text-xs text-secondary-foreground; }
-  .zone-heading { @apply relative mb-2 min-w-0 pr-7; }
-  .zone-heading .zone-head { @apply mb-0; }
-  .zone-delete { @apply absolute right-0 top-0 h-7 w-7 shrink-0 p-0; }
-  .zone-items { @apply grid grid-cols-1 gap-1.5 sm:grid-cols-2; }
+  .row-soon { @apply bg-warn-soft/60; }
+  .row-expired { @apply bg-danger-soft/60; }
 
-  /* Fridge illustration */
-  .fridge { @apply mx-auto max-w-4xl; }
-  .fridge-top-cap { @apply mx-6 h-3 rounded-t-3xl; background: var(--fridge-shell); }
-  .fridge-inner { @apply grid grid-cols-[minmax(0,1fr)_minmax(0,0.5fr)] gap-2 rounded-[2rem] border-4 p-2 sm:gap-3 sm:p-3 md:grid-cols-[minmax(0,1fr)_15rem]; background: var(--fridge-shell); border-color: var(--mint); }
-  .fridge-body { @apply relative flex min-w-0 flex-col gap-0 overflow-hidden rounded-3xl p-2 sm:p-3; background: var(--fridge-inside); }
-  .fridge-light { @apply mx-auto mb-2 h-1.5 w-24 max-w-full rounded-full; background: var(--warn-soft); }
-  .shelf { @apply min-h-24 border-b-4 px-1 pb-3 pt-2; border-color: var(--mint); }
-  .freezer { @apply mb-2 min-h-28 rounded-2xl border-2 bg-freezer-soft p-2; border-color: var(--freezer-border); }
-  .drawer { @apply mt-3 min-h-28 rounded-2xl border-2 p-2; background: var(--mint-soft); border-color: var(--mint); }
-  .fridge-door { @apply relative flex min-w-0 flex-col gap-3 rounded-3xl p-2 pl-3 sm:p-3 sm:pl-4; background: var(--cream); }
-  .door-handle { @apply absolute left-1 top-1/2 h-16 w-1 -translate-y-1/2 rounded-full sm:left-2 sm:w-1.5; background: var(--mint); }
-  .door-bin { @apply min-h-28 w-full min-w-0 rounded-2xl border-2 border-t-8 bg-card/70 p-1.5 sm:p-2; border-color: var(--mint); }
-  .door-bin .zone-head { @apply flex-wrap gap-1 px-0 text-xs sm:text-sm; }
-  .door-bin .zone-items { @apply grid-cols-1; }
-  .door-bin .food-chip { @apply flex-col items-start gap-1 px-1.5 sm:flex-row sm:items-center sm:px-2.5; }
-  .fridge-feet { @apply flex justify-between px-12; }
-  .fridge-feet span { @apply h-2 w-8 rounded-b-lg; background: var(--mint); }
+  /* Storage zone headings */
+  .zone-heading { position: relative; display: flex; min-width: 0; min-height: 38px; align-items: center; justify-content: center; margin-bottom: 10px; }
+  .zone-head { display: inline-flex; width: auto; align-items: center; justify-content: center; gap: 9px; margin-bottom: 0; padding: 4px 8px; border: 0; border-radius: 0; background: transparent; color: var(--foreground); font-size: 13px; font-weight: 500; cursor: pointer; }
+  .zone-head:hover { background: rgba(165,141,122,.08); }
+  .zone-count { min-width: 25px; padding: 2px 7px; border-radius: 12px; background: #E3E8DD; color: #68745F; font-size: 11px; text-align: center; }
+  .zone-delete { position: absolute; top: 50%; right: 0; width: 28px; height: 28px; transform: translateY(-50%); }
 
+  /* Refrigerator exterior */
+  .fridge { @apply mx-auto max-w-4xl; padding: 8px 12px 20px; }
+  .fridge-shell { position: relative; margin: 12px auto 24px; padding: 0 10px; border: 1px solid #D4D0C9; border-radius: 10px; background: linear-gradient(90deg, #EAE8E2, #F5F4F0 10%, #F5F4F0 90%, #EAE8E2); box-shadow: 0 3px 8px rgba(65,55,45,.07), inset 0 1px 1px rgba(255,255,255,.8); }
+  .fridge-top-cap { display: block; height: 12px; margin: 0 5px; border: 0; border-bottom: 1px solid #D4D0C9; border-radius: 8px 8px 0 0; background: linear-gradient(to bottom, #F7F6F2, #EAE8E2); }
+  .fridge-feet { display: flex; justify-content: space-between; height: 10px; margin: 0 28px; }
+  .fridge-feet span { display: block; width: 40px; height: 9px; border-radius: 0 0 4px 4px; background: linear-gradient(to bottom, #BDB8AF, #A9A49B); }
+
+  /* Refrigerator interior */
+  .fridge-inner { display: grid; grid-template-columns: minmax(0, 1fr) 205px; gap: 0; overflow: hidden; border: 1px solid #D0CCC4; border-radius: 4px; background: #EBE9E3; }
+  .fridge-body { display: flex; min-width: 0; flex-direction: column; padding: 16px 18px; background: #F7F6F2; }
+  .fridge-light { display: block; width: 65px; height: 6px; margin: 0 auto 14px; border-radius: 8px; background: #F4EACD; box-shadow: 0 0 12px rgba(237,215,159,.55); }
+  .fridge-door { position: relative; display: flex; min-width: 0; flex-direction: column; align-items: stretch; gap: 9px; padding: 12px 17px 12px 9px; border-left: 3px solid #D8D4CC; background: #EAE8E2; }
+  .door-handle { position: absolute; z-index: 2; top: 50%; right: 5px; width: 5px; height: 76px; transform: translateY(-50%); border: 1px solid #C9C5BD; border-radius: 5px; background: linear-gradient(90deg, #C8C4BC, #F8F7F3, #C8C4BC); box-shadow: 0 1px 2px rgba(50,45,35,.1); }
+
+  /* Main refrigerator zones */
+  .fridge-body > .shelf { min-height: 122px; display: flex; flex-direction: column; padding: 12px 6px 16px; border: 0; border-bottom: 3px solid #C9C5BC; border-radius: 1px; background: transparent; box-shadow: 0 3px 4px -3px rgba(40,35,30,.25); }
+  .fridge-body > .shelf.fridge-zone { display: flex; flex-direction: column; }
+  .fridge-body > .shelf.fridge-zone > .zone-heading { flex: 0 0 auto; }
+  .fridge-body > .drawer { position: relative; min-height: 125px; margin-top: 12px; padding: 12px 12px 14px; border: 1px solid #D5DCCF; border-bottom: 4px solid #C8D0C0; border-radius: 3px; background: linear-gradient(to bottom, #EDF0E9, #E7EBE2); box-shadow: 0 2px 4px rgba(50,60,40,.05); }
+  .fridge-body > .drawer::before { display: block; width: 34px; height: 3px; margin: 0 auto 8px; border-radius: 3px; background: #C5CCBD; content: ""; }
+
+  /* Food arrangement */
+  .zone-items { display: flex; flex: 1; min-height: 0; flex-flow: row wrap-reverse; align-content: flex-start; gap: 8px; }
+  .zone-items > * { flex: 0 0 calc((100% - 16px) / 3); width: calc((100% - 16px) / 3); min-width: 0; }
+  .zone-empty-slot { display: block; min-height: 54px; box-sizing: border-box; border: 1px dashed #C9C5BC; border-radius: 3px; background: rgba(255,255,255,.35); }
+  .zone-empty-slot:hover { border-color: #A99B87; background: rgba(255,255,255,.7); }
+  .fridge-body > .shelf.fridge-zone > .zone-items { flex: 1 1 auto; min-height: 54px; }
+  .fridge-inner .food-chip { display: flex; min-height: 54px; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 9px; border: 1px solid #DEDAD3; border-radius: 3px; background: #FFFFFF; box-shadow: none; }
+  .fridge-inner .food-chip:hover { border-color: #BDB3A6; background: #FFFFFF; }
+  .fridge-inner .food-chip > .badge { flex: none; align-self: center; }
+ 
+  /* Refrigerator door shelves */
+  .fridge-door > .door-bin { position: relative; flex: 0 0 145px; width: 100%; height: 145px; min-height: 145px; margin: 0; padding: 10px 5px 12px; overflow: hidden; border: 0; border-bottom: 4px solid #D0CBC2; border-radius: 0; background: linear-gradient(to bottom, #F2F0EB, #EAE7E0); box-shadow: inset 0 1px 2px rgba(255,255,255,.7), 0 2px 3px -3px rgba(50,45,35,.3); }
+  .fridge-door > .door-bin:last-child { margin-bottom: 0; }
+  .fridge-door > .door-bin::after { position: absolute; right: 0; bottom: 3px; left: 0; height: 1px; background: rgba(255,255,255,.7); content: ""; }
+  .fridge-door .zone-heading { min-height: 28px; margin-bottom: 6px; }
+  .fridge-door .zone-head { font-size: 11px; }
+  .fridge-door .zone-items { display: flex; max-height: 95px; flex-direction: column; flex-wrap: nowrap; align-content: start; gap: 5px; overflow-x: hidden; overflow-y: auto; }
+  .fridge-door .zone-items > * { flex: none; width: 100%; min-width: 0; }
+  .fridge-door .food-chip { min-height: 36px; padding: 5px 7px; border-radius: 3px; }
+  .fridge-door .food-chip-info { gap: 2px; }
+  .fridge-door .food-chip-name { font-size: 11px; }
+  .fridge-door .food-chip .badge { font-size: 9px; }
+
+  /* Other components */
   .modal-backdrop { @apply fixed inset-0 z-50 flex items-end justify-center bg-foreground/30 sm:items-center sm:p-4; }
   .modal-panel { @apply max-h-[92vh] w-full overflow-y-auto rounded-t-3xl bg-card p-5 sm:max-w-lg sm:rounded-3xl; }
   .fab { @apply fixed bottom-5 right-5 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-primary text-3xl text-primary-foreground; box-shadow: var(--shadow-soft); }
+}
+
+/* Refrigerator search highlighting */
+.search-food-match { position: relative; z-index: 1; outline: 2px solid #c99a62; box-shadow: 0 0 12px rgba(201,154,98,.4); }
+.search-food-dim { opacity: .35; transition: opacity .2s ease; }
+.search-zone-match { outline: 2px solid rgba(201,154,98,.6); outline-offset: 3px; border-radius: 12px; }
+
+/* Selected food highlighting */
+.selected-food-highlight { outline: 3px solid #a8794e; box-shadow: 0 0 16px rgba(168,121,78,.55); animation: selected-food-pulse 1.2s ease-in-out infinite alternate; }
+
+@keyframes selected-food-pulse {
+  from { box-shadow: 0 0 6px rgba(168,121,78,.3); }
+  to { box-shadow: 0 0 18px rgba(168,121,78,.65); }
+}
+
+/* Responsive layout */
+@media (max-width: 640px) {
+  .fridge { padding: 4px 0 16px; }
+  .fridge-shell { margin: 8px auto 18px; padding: 0 6px; }
+  .fridge-inner { grid-template-columns: minmax(0, 1fr) 115px; }
+  .fridge-body { padding: 10px; }
+  .fridge-door { padding: 10px 12px 10px 6px; }
+  .door-handle { right: 3px; height: 55px; }
+  .zone-items { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fridge-inner .food-chip { padding: 7px; }
+  .fridge-door .food-chip { padding: 5px 7px; }
+}
+
+.freezer {
+  background: var(--freezer-soft);
+  border: 1px solid var(--freezer-border);
+  border-radius: 10px;
+  padding: 10px;
+}
+
+.freezer .zone-heading {
+  background: transparent;
+}
+
+.freezer .zone-head {
+  background: transparent;
+}
+
+.freezer .zone-items {
+  background: transparent;
+  border: none;
+  padding: 8px;
+}
+
+.freezer .zone-empty-slot {
+  background: rgba(255, 255, 255, 0.45);
+  border-color: var(--freezer-border);
 }

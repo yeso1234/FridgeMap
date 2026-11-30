@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { toDateString, type Food, type FoodInput, type ZoneId } from "@/lib/fridge";
+import { addDaysToDateString, toDateString, type Food, type FoodInput, type ZoneId } from "@/lib/fridge";
 import { useFoods } from "@/hooks/use-foods";
 import { Button } from "@/components/ui/button";
 
@@ -17,6 +17,8 @@ export function FoodForm({ initial, defaultZone, onSubmit, onDelete, onCancel }:
   const [zone, setZone] = useState<ZoneId | "">(initial?.zone ?? defaultZone ?? "");
   const [purchasedAt, setPurchasedAt] = useState(initial ? initial.purchasedAt ?? "" : toDateString(new Date()));
   const [expiresAt, setExpiresAt] = useState(initial?.expiresAt ?? "");
+  const [registeredAt, setRegisteredAt] = useState(initial?.registeredAt ?? toDateString(new Date()));
+  const [consumeWithinDays, setConsumeWithinDays] = useState(String(initial?.consumeWithinDays ?? 15));
   const [quantity, setQuantity] = useState(String(initial?.quantity ?? 1));
   const [memo, setMemo] = useState(initial?.memo ?? "");
   const [errors, setErrors] = useState<Partial<Record<"name" | "zone" | "quantity" | "expiresAt", string>>>({});
@@ -29,13 +31,15 @@ export function FoodForm({ initial, defaultZone, onSubmit, onDelete, onCancel }:
     if (!zone) er.zone = "보관 위치를 선택해 주세요.";
     const q = Number(quantity);
     if (!Number.isInteger(q) || q < 1) er.quantity = "수량은 1 이상의 정수로 입력해 주세요.";
-    if (purchasedAt && expiresAt && expiresAt < purchasedAt) er.expiresAt = "유통기한이 구매일보다 빠릅니다.";
+    if (purchasedAt && expiresAt && expiresAt < purchasedAt) er.expiresAt = "소비기한이 구매일보다 빠릅니다.";
     setErrors(er);
     if (Object.keys(er).length) return;
     onSubmit({
       name: name.trim(),
       zone: zone as ZoneId,
       purchasedAt: purchasedAt || null,
+      registeredAt,
+      consumeWithinDays: consumeWithinDays === "none" ? null : Number(consumeWithinDays),
       expiresAt: expiresAt || null,
       quantity: q,
       memo: memo.trim(),
@@ -61,13 +65,28 @@ export function FoodForm({ initial, defaultZone, onSubmit, onDelete, onCancel }:
         </div>
         {errors.zone && <p className="field-error">{errors.zone}</p>}
       </div>
+      <div>
+        <label className="field-label" htmlFor="f-r">등록일</label>
+        <input id="f-r" type="date" required className="input" value={registeredAt} onChange={(e) => setRegisteredAt(e.target.value)} />
+      </div>
+      <div>
+        <label className="field-label" htmlFor="f-c">소비 예정 기간</label>
+        <select id="f-c" className="input" value={consumeWithinDays} onChange={(e) => setConsumeWithinDays(e.target.value)}>
+          <option value="7">7일 이내</option>
+          <option value="15">15일 이내</option>
+          <option value="30">30일 이내</option>
+          <option value="60">60일 이내</option>
+          <option value="none">설정 안 함</option>
+        </select>
+        {consumeWithinDays !== "none" && <p className="mt-1 text-xs text-muted-foreground">소비 목표일: {addDaysToDateString(registeredAt, Number(consumeWithinDays))}</p>}
+      </div>
       <div className="grid grid-cols-2 gap-3">
         <div>
           <label className="field-label" htmlFor="f-p">구매일</label>
           <input id="f-p" type="date" className="input" value={purchasedAt} onChange={(e) => setPurchasedAt(e.target.value)} />
         </div>
         <div>
-          <label className="field-label" htmlFor="f-e">유통기한</label>
+          <label className="field-label" htmlFor="f-e">소비기한</label>
           <input id="f-e" type="date" className="input" value={expiresAt} onChange={(e) => setExpiresAt(e.target.value)} />
         </div>
       </div>

@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useState } from "react";
-import { FoodsProvider, useFoods } from "@/hooks/use-foods";
+import { useEffect, useState } from "react";
+import { useFoods } from "@/hooks/use-foods";
+import { AuthGate } from "@/components/AuthGate";
 import { expiryStatus, zoneLabel, type Food, type ZoneId } from "@/lib/fridge";
 import { FridgeView } from "@/components/fridge/FridgeView";
 import { FoodList, type ListFilters, type StatusFilter } from "@/components/fridge/FoodList";
@@ -11,19 +12,15 @@ import { Modal } from "@/components/fridge/Modal";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "우리집 냉장고 — 식품 · 유통기한 관리" },
-      { name: "description", content: "냉장고 칸별로 식품을 등록하고 유통기한을 한눈에 관리하세요." },
-      { property: "og:title", content: "우리집 냉장고" },
-      { property: "og:description", content: "냉장고 칸별 식품 보관과 유통기한 관리를 한눈에." },
+      { title: "프리지맵" },
+      { name: "description", content: "냉장고 칸별로 식품을 등록하고 소비기한을 한눈에 관리하세요." },
+      { property: "og:title", content: "프리지맵" },
+      { property: "og:description", content: "냉장고 칸별 식품 보관과 소비기한 관리를 한눈에." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
   }),
-  component: () => (
-    <FoodsProvider>
-      <App />
-    </FoodsProvider>
-  ),
+  component: () => <AuthGate><App /></AuthGate>,
 });
 
 type ModalState =
@@ -37,6 +34,16 @@ function App() {
   const [tab, setTab] = useState<"fridge" | "list">("fridge");
   const [modal, setModal] = useState<ModalState>(null);
   const [filters, setFilters] = useState<ListFilters>({ q: "", zone: "all", status: "all", sort: "expiry" });
+  const [highlightFoodId, setHighlightFoodId] = useState<string | null>(null);
+  useEffect(() => {
+    if (!highlightFoodId) return;
+
+    const timer = window.setTimeout(() => {
+      setHighlightFoodId(null);
+    }, 3000);
+
+    return () => window.clearTimeout(timer);
+  }, [highlightFoodId]);  
 
   const soon = foods.filter((f) => expiryStatus(f.expiresAt, today) === "soon").length;
   const expired = foods.filter((f) => expiryStatus(f.expiresAt, today) === "expired").length;
@@ -47,15 +54,35 @@ function App() {
   return (
     <div className="min-h-screen pb-24">
       <header className="mx-auto flex max-w-5xl items-center justify-between px-4 pt-6">
-        <h1 className="font-display text-2xl sm:text-3xl">🧊 우리집 냉장고</h1>
+        <h1 className="font-display text-3xl sm:text-4xl">프리지맵</h1>
         <button className="btn btn-primary hidden sm:inline-flex" onClick={() => setModal({ kind: "add" })}>+ 식품 등록</button>
       </header>
 
       <main className="mx-auto max-w-5xl px-4">
-        <div className="mt-5 grid grid-cols-3 gap-2 sm:gap-4">
-          <button className="stat stat-total" onClick={() => openList("all")}><span className="stat-num">{foods.length}</span><span>전체 식품</span></button>
-          <button className="stat stat-soon" onClick={() => openList("soon")}><span className="stat-num">{soon}</span><span>⚠ 임박 (3일 이내)</span></button>
-          <button className="stat stat-expired" onClick={() => openList("expired")}><span className="stat-num">{expired}</span><span>✕ 기한 지남</span></button>
+        <div className="mt-6 grid grid-cols-3 border-y border-border">
+          <button
+            className="flex flex-col items-start gap-1 py-4 pl-3 text-left transition-colors hover:bg-muted/50"
+            onClick={() => openList("all")}
+          >
+            <span className="text-3xl font-semibold tracking-tight text-foreground">{foods.length}</span>
+            <span className="text-xs text-muted-foreground sm:text-sm">전체 식품</span>
+          </button>
+
+          <button
+            className="flex flex-col items-start gap-1 border-l border-border py-4 pl-3 text-left transition-colors hover:bg-muted/50"
+            onClick={() => openList("soon")}
+          >
+            <span className="text-3xl font-semibold tracking-tight text-[#B58A5A]">{soon}</span>
+            <span className="text-xs text-muted-foreground sm:text-sm">임박 · 3일 이내</span>
+          </button>
+
+          <button
+            className="flex flex-col items-start gap-1 border-l border-border py-4 pl-3 text-left transition-colors hover:bg-muted/50"
+            onClick={() => openList("expired")}
+          >
+            <span className="text-3xl font-semibold tracking-tight text-[#B96F65]">{expired}</span>
+            <span className="text-xs text-muted-foreground sm:text-sm">기한 지남</span>
+          </button>
         </div>
 
         <nav className="tabs mt-5" role="tablist">
@@ -73,10 +100,25 @@ function App() {
                   냉장고가 비어 있어요. <b className="text-foreground">식품 등록</b> 버튼으로 첫 식품을 넣어 보세요!
                 </div>
               )}
-              <FridgeView foods={foods} today={today} onOpenZone={(z) => setModal({ kind: "zone", zone: z })} onOpenFood={openFood} />
+              <FridgeView
+                foods={foods}
+                today={today}
+                onOpenZone={(z) => setModal({ kind: "zone", zone: z })}
+                onOpenFood={openFood}
+                highlightFoodId={highlightFoodId}
+              />
             </>
           ) : (
-            <FoodList foods={foods} today={today} filters={filters} setFilters={setFilters} onOpenFood={openFood} />
+            <FoodList
+              foods={foods}
+              today={today}
+              filters={filters}
+              setFilters={setFilters}
+              onOpenFood={(f) => {
+                setHighlightFoodId(f.id);
+                setTab("fridge");
+              }}
+            />
           )}
         </div>
       </main>

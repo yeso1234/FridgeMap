@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { daysLeft, type Food, type ZoneId, type StorageZone } from "@/lib/fridge";
+import { type Food, type ZoneId, type StorageZone } from "@/lib/fridge";
 import { useFoods } from "@/hooks/use-foods";
 import { Button } from "@/components/ui/button";
 import { Plus, X } from "lucide-react";
@@ -8,43 +8,158 @@ import { Modal } from "./Modal";
 
 const MAX_VISIBLE = 4;
 
-function sortByExpiry(list: Food[], today: string) {
-  return [...list].sort((a, b) => (daysLeft(a.expiresAt, today) ?? 1e9) - (daysLeft(b.expiresAt, today) ?? 1e9));
-}
 
-function Zone({ id, foods, today, onOpenZone, onOpenFood, onDelete, className }: {
-  id: ZoneId; foods: Food[]; today: string; className: string;
-  onOpenZone: (z: ZoneId) => void; onOpenFood: (f: Food) => void;
+
+function Zone({ id, foods, today, onOpenZone, onOpenFood, onDelete, className, searchQuery, highlightFoodId }: {
+  id: ZoneId;
+  foods: Food[];
+  today: string;
+  className: string;
+  searchQuery: string;
+  highlightFoodId: string | null;
+  onOpenZone: (z: ZoneId) => void;
+  onOpenFood: (f: Food) => void;
   onDelete: (z: StorageZone) => void;
 }) {
-  const { zones } = useFoods();
+  const { zones, moveFood, reorderFood, moveFoodToPosition } = useFoods();
   const z = zones.find((x) => x.id === id);
   if (!z) return null;
-  const sorted = sortByExpiry(foods, today);
-  const more = sorted.length - MAX_VISIBLE;
+
+  const sorted = [...foods].sort((a, b) => a.sortOrder - b.sortOrder);
+  const slotCount = Math.max(3, Math.ceil((Math.max(-1, ...sorted.map((f) => f.sortOrder)) + 1) / 3) * 3);
+  const hasMatch = searchQuery.trim() !== "" &&
+    foods.some((f) =>
+      f.name.toLowerCase().includes(searchQuery.trim().toLowerCase()) ||
+      f.memo.toLowerCase().includes(searchQuery.trim().toLowerCase())
+    );
+
   return (
-    <section className={className}>
+    <section
+      className={`${className} fridge-zone ${
+        hasMatch || (highlightFoodId && foods.some((f) => f.id === highlightFoodId))
+          ? "search-zone-match"
+          : ""
+      }`}
+      onDragOver={(e) => e.preventDefault()}
+      onDrop={(e) => {
+        e.preventDefault();
+        const foodId = e.dataTransfer.getData("text/plain");
+        if (!foodId) return;
+
+        const draggedFood = foods.find((f) => f.id === foodId);
+        if (draggedFood) return;
+
+        moveFood(foodId, id);
+      }}
+    >
       <div className="zone-heading">
-        <Button variant="ghost" className="zone-head h-auto min-w-0 whitespace-normal" onClick={() => onOpenZone(id)}>
-          <span className="min-w-0 break-words text-left">{z.emoji} {z.label}</span>
+        <button
+          type="button"
+          className="zone-head"
+          onClick={() => onOpenZone(id)}
+        >
+          <span className="zone-title">{z.label}</span>
           <span className="zone-count">{foods.length}</span>
-        </Button>
-        {id !== "freezer" && <Button variant="ghost" size="icon" className="zone-delete text-muted-foreground hover:bg-danger-soft hover:text-destructive" aria-label={`${z.label} 삭제`} title={`${z.label} 삭제`} onClick={() => onDelete(z)}><X /></Button>}
+        </button>
+
+        {!["top", "bottom", "freezer"].includes(id) && (
+          <Button
+            variant="ghost"
+            size="icon"
+            className="zone-delete"
+            aria-label={`${z.label} 삭제`}
+            title={`${z.label} 삭제`}
+            onClick={() => {
+              if (["top", "bottom", "door"].includes(id)) {
+                window.alert("기본 수납공간은 삭제할 수 없습니다.");
+                return;
+              }
+              onDelete(z);
+            }}
+          >
+            <X />
+          </Button>
+        )}
       </div>
-      {foods.length === 0 ? (
-        <p className="py-2 text-center text-xs text-muted-foreground">비어 있어요</p>
-      ) : (
-        <div className="zone-items">
-          {sorted.slice(0, MAX_VISIBLE).map((f) => <FoodChip key={f.id} food={f} today={today} onClick={() => onOpenFood(f)} />)}
-          {more > 0 && <Button variant="ghost" className="more-chip h-auto whitespace-normal" onClick={() => onOpenZone(id)}>+{more}개 더보기</Button>}
-        </div>
-      )}
+
+      <div className="zone-items">
+        {Array.from({ length: slotCount }, (_, order) => {
+          const food = sorted.find((f) => f.sortOrder === order);
+          if (!food) {
+            if (id === "door" || id.startsWith("door-")) return null;
+
+            return (
+              <div
+                key={`empty-${order}`}
+                className="zone-empty-slot"
+                onDragOver={(e) => e.preventDefault()}
+                onDrop={(e) => {
+                  e.preventDefault();
+                  e.stopPropagation();
+
+                  const draggedId = e.dataTransfer.getData("text/plain");
+                  if (!draggedId) return;
+
+                  moveFoodToPosition(draggedId, id, order);
+                }}
+              />
+            );
+          }
+
+          return (
+            <FoodChip
+              key={food.id}
+              food={food}
+              className={[
+                highlightFoodId === food.id ? "selected-food-highlight" : "",
+                !searchQuery.trim()
+                  ? ""
+                  : food.name.toLowerCase().includes(searchQuery.trim().toLowerCase()) ||
+                    food.memo.toLowerCase().includes(searchQuery.trim().toLowerCase())
+                    ? "search-food-match"
+                    : "search-food-dim",
+              ].filter(Boolean).join(" ")}
+              today={today}
+              draggable
+              onDragStart={(e, foodId) => {
+                e.dataTransfer.setData("text/plain", foodId);
+                e.dataTransfer.effectAllowed = "move";
+              }}
+              onDragOver={(e) => e.preventDefault()}
+              onDrop={(e, targetId) => {
+                e.preventDefault();
+                e.stopPropagation();
+
+                const draggedId = e.dataTransfer.getData("text/plain");
+                if (!draggedId || draggedId === targetId) return;
+
+                const draggedFood = foods.find((item) => item.id === draggedId);
+
+                if (draggedFood) {
+                  reorderFood(draggedId, targetId);
+                } else {
+                  moveFoodToPosition(draggedId, id, food.sortOrder);
+                }
+              }}
+              onClick={() => onOpenFood(food)}
+            />
+          );
+        })}
+      </div>
     </section>
   );
 }
 
-export function FridgeView(props: { foods: Food[]; today: string; onOpenZone: (z: ZoneId) => void; onOpenFood: (f: Food) => void }) {
-  const { zones, addDrawer, addDoorShelf, removeZone } = useFoods();
+
+
+export function FridgeView(props: {
+  foods: Food[];
+  today: string;
+  onOpenZone: (z: ZoneId) => void;
+  onOpenFood: (f: Food) => void;
+  highlightFoodId: string | null;
+}) {  
+  const { zones, addDrawer, addDoorShelf, addShelf, removeZone } = useFoods();
   const [deleting, setDeleting] = useState<StorageZone | null>(null);
   const [destination, setDestination] = useState<ZoneId | "">("");
   const drawers = zones.filter((z) => z.id === "drawer" || z.id.startsWith("drawer-"));
@@ -55,13 +170,46 @@ export function FridgeView(props: { foods: Food[]; today: string; onOpenZone: (z
     setDestination("");
     setDeleting(zone);
   };
-  const common = { today: props.today, onOpenZone: props.onOpenZone, onOpenFood: props.onOpenFood, onDelete };
+  const [searchQuery, setSearchQuery] = useState("");
+  const common = {
+    today: props.today,
+    onOpenZone: props.onOpenZone,
+    onOpenFood: props.onOpenFood,
+    onDelete,
+    searchQuery,
+    highlightFoodId: props.highlightFoodId,
+  };
   return (
-    <div className="fridge">
-      <div className="mb-3 flex flex-wrap justify-end gap-2">
-        <Button variant="outline" className="text-secondary-foreground" onClick={addDrawer}><Plus /> 서랍 추가</Button>
-        <Button variant="outline" className="text-secondary-foreground" onClick={addDoorShelf}><Plus /> 문 선반 추가</Button>
+  <div className="fridge">
+    <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+      <input
+        type="text"
+        className="input min-w-0 flex-1"
+        placeholder="🔍 냉장고 속 식품 검색"
+        value={searchQuery}
+        onChange={(e) => setSearchQuery(e.target.value)}
+      />
+
+      {searchQuery && (
+        <Button variant="ghost" size="icon" onClick={() => setSearchQuery("")}>
+          <X />
+        </Button>
+      )}
+
+      <div className="flex gap-2">
+        <Button variant="outline" className="text-secondary-foreground" onClick={addShelf}>
+          <Plus /> 선반 추가
+        </Button>
+        <Button variant="outline" className="text-secondary-foreground" onClick={addDrawer}>
+          <Plus /> 서랍 추가
+        </Button>
+        <Button variant="outline" className="text-secondary-foreground" onClick={addDoorShelf}>
+          <Plus /> 문 선반 추가
+        </Button>
       </div>
+    </div>
+
+    <div className="fridge-shell">
       <div className="fridge-top-cap" aria-hidden />
       <div className="fridge-inner">
         <div className="fridge-body">
@@ -69,6 +217,9 @@ export function FridgeView(props: { foods: Food[]; today: string; onOpenZone: (z
           <Zone id="freezer" foods={by("freezer")} className="freezer" {...common} />
           <Zone id="top" foods={by("top")} className="shelf" {...common} />
           <Zone id="middle" foods={by("middle")} className="shelf" {...common} />
+          {zones.filter((z) => z.id.startsWith("shelf-")).map((z) => (
+            <Zone key={z.id} id={z.id} foods={by(z.id)} className="shelf" {...common} />
+          ))}
           <Zone id="bottom" foods={by("bottom")} className="shelf" {...common} />
           {drawers.map((z) => <Zone key={z.id} id={z.id} foods={by(z.id)} className="drawer" {...common} />)}
         </div>
@@ -78,6 +229,7 @@ export function FridgeView(props: { foods: Food[]; today: string; onOpenZone: (z
         </div>
       </div>
       <div className="fridge-feet" aria-hidden><span /><span /></div>
+    </div>
       {deleting && <Modal title={`${deleting.label} 삭제`} onClose={() => setDeleting(null)}>
         <p className="mb-4 text-sm">식품 {by(deleting.id).length}개가 있어요. 이동할 칸을 선택하면 식품은 보관하고 칸만 삭제해요.</p>
         <fieldset className="grid grid-cols-2 gap-2">
