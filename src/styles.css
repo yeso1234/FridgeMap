@@ -363,6 +363,18 @@
     flex: none;
     font-size: 9px;
   }
+
+  .fridge-door > .door-bin {
+    flex: 0 0 110px;
+    width: 100%;
+    height: 110px;
+    min-height: 110px;
+  }
+
+  .fridge-door .zone-items {
+    max-height: 65px;
+    overflow-y: auto;
+  }
 }
 
 .freezer {
