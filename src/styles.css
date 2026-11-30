@@ -262,9 +262,9 @@
   }
 
   .fridge-inner .food-chip {
-    min-height: 68px;
-    align-items: flex-start;
-    padding: 8px 6px;
+    min-height: 54px;
+    align-items: center;
+    padding: 6px;
     gap: 4px;
   }
 
