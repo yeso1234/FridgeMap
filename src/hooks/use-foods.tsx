@@ -99,7 +99,7 @@ const removeZone = useCallback(async (id: ZoneId, destination?: ZoneId) => {
   const result = removeStorageZone(zones, foods, id, destination);
  
   let shelfNumber = 1;
-  let drawerNumber = 1;
+  let drawerNumber = result.zones.some((zone) => zone.id === "drawer") ? 1 : 0;
   let doorNumber = 1;
 
   const normalizedZones = result.zones.map((zone) => {
