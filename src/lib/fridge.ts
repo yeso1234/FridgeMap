@@ -117,8 +117,24 @@ export function removeStorageZone(
   let nextSortOrder =
     Math.max(0, ...destinationFoods.map((f) => f.sortOrder)) + 1;
 
+  const nextZones = zones.filter((z) => z.id !== id);
+
+  const hasDefaultDrawer = nextZones.some((z) => z.id === "drawer");
+  let drawerNumber = hasDefaultDrawer ? 2 : 1;
+
+  const renamedZones = nextZones.map((z) => {
+    if (z.id === "drawer" || !z.id.startsWith("drawer-")) {
+      return z;
+    }
+
+    const label = drawerNumber === 1 ? "서랍" : `서랍 ${drawerNumber}`;
+    drawerNumber++;
+
+    return { ...z, label };
+  });
+
   return {
-    zones: zones.filter((z) => z.id !== id),
+    zones: renamedZones,
     foods: foods.map((f) =>
       f.zone === id && destination
         ? { ...f, zone: destination, sortOrder: nextSortOrder++ }
