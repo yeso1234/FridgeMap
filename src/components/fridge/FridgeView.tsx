@@ -62,20 +62,14 @@ function Zone({ id, foods, today, onOpenZone, onOpenFood, onDelete, className, s
           <span className="zone-count">{foods.length}</span>
         </button>
 
-        {!["top", "bottom", "freezer"].includes(id) && (
+        {!["top", "bottom", "freezer", "door"].includes(id) && (
           <Button
             variant="ghost"
             size="icon"
             className="zone-delete"
             aria-label={`${z.label} 삭제`}
             title={`${z.label} 삭제`}
-            onClick={() => {
-              if (["top", "bottom", "door"].includes(id)) {
-                window.alert("기본 수납공간은 삭제할 수 없습니다.");
-                return;
-              }
-              onDelete(z);
-            }}
+            onClick={() => onDelete(z)}
           >
             <X />
           </Button>
