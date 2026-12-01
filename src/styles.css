@@ -383,6 +383,41 @@
 
   .fridge-door .zone-heading { padding-right: 28px; box-sizing: border-box; }
   .fridge-door .zone-delete { right: 0; width: 22px; height: 22px; }
+
+    /* 모바일 문 선반 너비 및 텍스트 배치 수정 */
+  .fridge-door .zone-heading {
+    justify-content: flex-start;
+    padding-right: 28px;
+    box-sizing: border-box;
+  }
+
+  .fridge-door .zone-head {
+    width: auto;
+    max-width: 100%;
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  .fridge-door .zone-items {
+    display: flex;
+    width: 100%;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: stretch;
+  }
+
+  .fridge-door .zone-items > * {
+    flex: 0 0 auto;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .fridge-door .food-chip {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+  }
 }
 
 
