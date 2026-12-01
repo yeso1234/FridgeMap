@@ -281,6 +281,12 @@
   .fridge-door .food-chip-consume { display: block; font-size: 10px; line-height: 1.3; }
   .fridge-door .food-chip > .badge { display: inline-flex; flex: none; align-self: flex-start; font-size: 9px; }
   .fridge-door > .door-bin { flex: 0 0 auto; width: 100%; height: auto; min-height: 110px; padding: 5px 2px 12px; overflow: visible; box-sizing: border-box; }
+
+    /* 문 선반 높이 및 식품 칩 잘림 방지 */
+  .fridge-door > .door-bin { flex: 0 0 auto; height: fit-content; min-height: 0; padding: 3px 2px 12px; overflow: visible; box-sizing: border-box; }
+  .fridge-door .zone-heading { min-height: 22px; margin-bottom: 3px; }
+  .fridge-door .zone-items { max-height: none; height: auto; padding: 2px; gap: 5px; overflow: visible; }
+  .fridge-door .food-chip { min-height: 64px; height: auto; padding: 6px; overflow: visible; }
 }
 
 
