@@ -53,12 +53,15 @@ export function FoodsProvider({ children, userId }: { children: ReactNode; userI
       ? zoneResult.data.zones
       : [];
 
-    const mergedZones = [
-      ...DEFAULT_ZONES,
-      ...savedZones.filter(
-        (saved) => !DEFAULT_ZONES.some((base) => base.id === saved.id)
-      ),
-    ];
+    const mergedZones = zoneResult.data?.zones == null
+      ? DEFAULT_ZONES
+      : [
+          ...DEFAULT_ZONES.filter((base) => base.id !== "drawer"),
+          ...savedZones.filter(
+            (saved) => !DEFAULT_ZONES.some((base) => base.id === saved.id)
+          ),
+          ...savedZones.filter((saved) => saved.id === "drawer"),
+        ];
 
     setZones(mergedZones);
   }, [userId]);
